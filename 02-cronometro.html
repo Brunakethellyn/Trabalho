@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronômetro</title>
+  <style>
+    body { font-family:Arial,sans-serif; background:#eef2f7; margin:0; min-height:100vh; display:grid; place-items:center; }
+    main { background:white; width:min(520px,90vw); padding:28px; border-radius:14px; box-shadow:0 5px 20px #0002; text-align:center; }
+    #tempo { font-size:clamp(42px,10vw,64px); font-family:monospace; margin:24px 0; }
+    button { border:0; border-radius:8px; padding:12px 18px; margin:4px; cursor:pointer; background:#2563eb; color:white; }
+    button.secundario { background:#475569; }
+    h2 { text-align:left; }
+    ul { text-align:left; padding-left:24px; }
+    li { padding:5px; }
+    .dica { color:#64748b; font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cronômetro</h1>
+    <div id="tempo">00:00:00</div>
+    <button onclick="iniciar()">Iniciar</button>
+    <button class="secundario" onclick="pausar()">Pausar</button>
+    <button class="secundario" onclick="parar()">Parar / Zerar</button>
+    <h2>Paradas</h2>
+    <ul id="listaParadas"><li>Nenhuma pausa registrada.</li></ul>
+    <p class="dica">Atalhos: Espaço = iniciar/pausar; R = parar e zerar.</p>
+  </main>
+  <script>
+    const visor = document.getElementById("tempo");
+    const lista = document.getElementById("listaParadas");
+    let intervalo = null;
+    let inicio = 0;
+    let tempoAcumulado = 0;
+    let pausas = [];
+
+    function formatar(ms) {
+      const totalSegundos = Math.floor(ms / 1000);
+      const horas = Math.floor(totalSegundos / 3600);
+      const minutos = Math.floor((totalSegundos % 3600) / 60);
+      const segundos = totalSegundos % 60;
+      return [horas, minutos, segundos].map(n => String(n).padStart(2, "0")).join(":");
+    }
+
+    function atualizar() {
+      // A hora real do sistema é consultada com Date; o intervalo apenas atualiza a tela.
+      visor.textContent = formatar(tempoAcumulado + (Date.now() - inicio));
+    }
+
+    function iniciar() {
+      if (intervalo !== null) return;
+      inicio = Date.now();
+      intervalo = setInterval(atualizar, 100);
+    }
+
+    function pausar() {
+      if (intervalo === null) return;
+      tempoAcumulado += Date.now() - inicio;
+      clearInterval(intervalo);
+      intervalo = null;
+      pausas.push(formatar(tempoAcumulado));
+      atualizarLista();
+      atualizar();
+    }
+
+    function parar() {
+      if (intervalo !== null) clearInterval(intervalo);
+      intervalo = null;
+      inicio = 0;
+      tempoAcumulado = 0;
+      visor.textContent = "00:00:00";
+    }
+
+    function atualizarLista() {
+      lista.innerHTML = "";
+      if (pausas.length === 0) {
+        lista.innerHTML = "<li>Nenhuma pausa registrada.</li>";
+        return;
+      }
+      pausas.forEach((tempo, indice) => {
+        const item = document.createElement("li");
+        item.textContent = `Pausa ${indice + 1}: ${tempo}`;
+        lista.appendChild(item);
+      });
+    }
+
+    document.addEventListener("keydown", (evento) => {
+      if (evento.code === "Space") {
+        evento.preventDefault();
+        if (intervalo === null) iniciar();
+        else pausar();
+      }
+      if (evento.key.toLowerCase() === "r") parar();
+    });
+  </script>
+</body>
+</html>
