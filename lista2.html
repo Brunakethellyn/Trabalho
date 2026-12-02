@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lista CSS 1 - Programação para Internet</title>
+
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        h1 {
+            color: darkblue;
+            text-align: center;
+        }
+
+        h2 {
+            color: darkgreen;
+        }
+
+        .paragrafo1 {
+            color: red;
+            font-family: Arial;
+        }
+
+        .paragrafo2 {
+            color: blue;
+            font-family: Georgia;
+        }
+
+        .paragrafo3 {
+            color: green;
+            font-family: "Courier New";
+        }
+
+        .destaque1 {
+            color: purple;
+            font-weight: bold;
+        }
+
+        .destaque2 {
+            color: orange;
+            text-decoration: underline;
+        }
+
+        .destaque3 {
+            background-color: yellow;
+            color: black;
+        }
+
+        /* Regras da atividade 4 */
+        li {
+            color: red;
+        }
+
+        .churras {
+            color: green;
+        }
+
+        .fruta {
+            color: gray;
+        }
+
+        li+li.churras {
+            color: black;
+        }
+
+        .churras[draggable="true"] {
+            color: magenta;
+        }
+
+        #lip1, #lip2, #lip3 {
+            color: blue;
+        }
+
+        #lip3.fruta {
+            color: orange;
+        }
+
+        ol>li.churras#lip5 {
+            color: purple;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Autor: Seu Nome | Turma: ADS | Professor: Romulo Beninca -->
+
+    <h1>Lista de Exercícios CSS 1</h1>
+
+    <p>
+        Unidade Curricular: Programação para Internet
+        <br>
+        Professor: Romulo Beninca
+        <br>
+        E-mail: romulo.beninca@ifsc.edu.br
+        <br>
+        Período: 2025-1
+    </p>
+
+    <hr>
+
+    <h2>Atividade 1 - O que é uma regra CSS?</h2>
+
+    <p>
+        Uma regra CSS é um conjunto de instruções utilizado
+        para definir a aparência dos elementos de uma página HTML.
+        Ela é composta por um seletor, uma propriedade e um valor.
+    </p>
+
+    <p>
+        Exemplo:
+    </p>
+
+    <p>
+        p { color: blue; }
+    </p>
+
+    <ul>
+        <li>Seletor: p</li>
+        <li>Propriedade: color</li>
+        <li>Valor: blue</li>
+    </ul>
+
+    <p>
+        Essa regra faz com que todos os parágrafos fiquem
+        com a cor azul.
+    </p>
+
+    <hr>
+
+    <h2>Atividade 2 - HTML com diferentes fontes e cores</h2>
+
+    <h1>Exemplo de parágrafos com CSS</h1>
+
+    <p class="paragrafo1">
+        Lorem ipsum dolor sit amet, consectetur
+        <span class="destaque1">adipiscing</span> elit.
+        Sed do eiusmod tempor incididunt ut labore.
+    </p>
+
+    <p class="paragrafo2">
+        Lorem ipsum dolor sit amet, consectetur
+        <span class="destaque2">tempor</span> incididunt
+        ut labore et dolore magna aliqua.
+    </p>
+
+    <p class="paragrafo3">
+        Lorem ipsum dolor sit amet, consectetur
+        <span class="destaque3">exercitation</span> ullamco
+        laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+
+    <hr>
+
+    <h2>Atividade 3 - Como incluir CSS em documentos HTML?</h2>
+
+    <p>
+        Existem três maneiras principais de incluir CSS
+        em documentos HTML:
+    </p>
+
+    <h3>1. CSS Inline</h3>
+
+    <p>
+        É aplicado diretamente na tag HTML utilizando
+        o atributo style.
+    </p>
+
+    <p style="color: red;">
+        Exemplo de CSS inline.
+    </p>
+
+    <h3>2. CSS Interno</h3>
+
+    <p>
+        É escrito dentro da tag style, localizada
+        geralmente dentro do head do documento HTML.
+    </p>
+
+    <h3>3. CSS Externo</h3>
+
+    <p>
+        É escrito em um arquivo separado com extensão .css
+        e conectado ao HTML por meio da tag link.
+    </p>
+
+    <p>
+        O CSS externo é recomendado para projetos maiores,
+        pois permite reutilizar os estilos em várias páginas.
+    </p>
+
+    <hr>
+
+    <h2>Atividade 4 - Especificidade dos seletores CSS</h2>
+
+    <p>
+        A especificidade determina qual regra CSS será aplicada
+        quando diferentes seletores tentam estilizar o mesmo elemento.
+        IDs possuem prioridade sobre classes, e classes possuem
+        prioridade sobre seletores de elementos.
+    </p>
+
+    <h3>Lista de elementos</h3>
+
+    <ol>
+        <!-- Item 1 -->
+        <li id="lip0">Abacaxi</li>
+
+        <!-- Item 2 -->
+        <li class="fruta">Melão</li>
+
+        <!-- Item 3 -->
+        <li id="lip2" class="fruta">Pera</li>
+
+        <!-- Item 4 -->
+        <li id="lip3" class="fruta">Uva</li>
+
+        <!-- Item 5 -->
+        <li id="lip4" class="fruta">Maçã</li>
+
+        <!-- Item 6 -->
+        <li class="churras">Carne</li>
+
+        <!-- Item 7 -->
+        <li class="churras">Linguiça</li>
+
+        <!-- Item 8 -->
+        <li id="lip7" class="churras"
+            draggable="true">Pão de alho</li>
+    </ol>
+
+    <h3>Explicação dos resultados</h3>
+
+    <ol>
+        <li>
+            Abacaxi: vermelho, pois corresponde somente ao seletor li.
+        </li>
+
+        <li>
+            Melão: cinza, pois possui a classe fruta.
+        </li>
+
+        <li>
+            Pera: azul, pois o ID lip2 possui maior especificidade
+            que a classe fruta.
+        </li>
+
+        <li>
+            Uva: laranja, pois a regra #lip3.fruta possui
+            maior especificidade.
+        </li>
+
+        <li>
+            Maçã: cinza, pois possui somente a classe fruta
+            entre os seletores aplicáveis.
+        </li>
+
+        <li>
+            Carne: verde, pois possui a classe churras.
+        </li>
+
+        <li>
+            Linguiça: preta, pois corresponde ao seletor
+            li+li.churras.
+        </li>
+
+        <li>
+            Pão de alho: magenta, pois possui a classe churras
+            e o atributo draggable="true".
+        </li>
+    </ol>
+
+    <p>
+        Observação: a regra 8 utiliza o ID lip5, mas nenhum
+        elemento da lista possui esse ID. Portanto, essa regra
+        não altera a cor de nenhum item.
+    </p>
+
+    <hr>
+
+    <p>
+        Atividade desenvolvida para a unidade curricular
+        de Programação para Internet.
+    </p>
+
+</body>
+</html>
