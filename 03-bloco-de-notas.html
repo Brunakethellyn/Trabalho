@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloco de Notas</title>
+  <style>
+    body { font-family:Arial,sans-serif; background:#f1f5f9; margin:0; padding:30px 12px; }
+    main { max-width:760px; margin:auto; background:white; padding:24px; border-radius:14px; box-shadow:0 5px 20px #0001; }
+    input, textarea { box-sizing:border-box; width:100%; padding:12px; margin:7px 0 14px; border:1px solid #cbd5e1; border-radius:7px; font:inherit; }
+    textarea { min-height:130px; resize:vertical; }
+    button { padding:10px 14px; border:0; border-radius:7px; cursor:pointer; background:#2563eb; color:white; margin:3px; }
+    .excluir { background:#dc2626; }
+    .nota { border:1px solid #e2e8f0; border-radius:9px; padding:12px; margin:10px 0; }
+    .nota h3 { margin:0 0 6px; }
+    .nota p { white-space:pre-wrap; }
+    .acoes { display:flex; gap:5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Meu bloco de notas</h1>
+    <form id="formNota">
+      <label for="titulo">Título</label>
+      <input id="titulo" maxlength="80" required placeholder="Título da nota">
+      <label for="conteudo">Conteúdo</label>
+      <textarea id="conteudo" required placeholder="Escreva sua nota..."></textarea>
+      <button type="submit" id="salvar">Salvar nota</button>
+      <button type="button" onclick="limparFormulario()">Cancelar edição</button>
+    </form>
+    <h2>Minhas notas</h2>
+    <section id="listaNotas"></section>
+  </main>
+  <script>
+    // Cada nota é um objeto com identificador, título e conteúdo.
+    let notas = JSON.parse(localStorage.getItem("minhasNotas")) || [];
+    let idEmEdicao = null;
+
+    const formulario = document.getElementById("formNota");
+    const campoTitulo = document.getElementById("titulo");
+    const campoConteudo = document.getElementById("conteudo");
+    const lista = document.getElementById("listaNotas");
+
+    function salvarNoStorage() {
+      localStorage.setItem("minhasNotas", JSON.stringify(notas));
+    }
+
+    function mostrarNotas() {
+      lista.innerHTML = "";
+      if (notas.length === 0) {
+        lista.textContent = "Você ainda não cadastrou nenhuma nota.";
+        return;
+      }
+
+      notas.forEach(nota => {
+        const artigo = document.createElement("article");
+        artigo.className = "nota";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = nota.titulo;
+        const conteudo = document.createElement("p");
+        conteudo.textContent = nota.conteudo;
+
+        const botoes = document.createElement("div");
+        botoes.className = "acoes";
+
+        const editar = document.createElement("button");
+        editar.textContent = "Editar";
+        editar.addEventListener("click", () => abrirNota(nota.id));
+
+        const excluir = document.createElement("button");
+        excluir.textContent = "Excluir";
+        excluir.className = "excluir";
+        excluir.addEventListener("click", () => excluirNota(nota.id));
+
+        botoes.append(editar, excluir);
+        artigo.append(titulo, conteudo, botoes);
+        lista.appendChild(artigo);
+      });
+    }
+
+    formulario.addEventListener("submit", evento => {
+      evento.preventDefault();
+      const titulo = campoTitulo.value.trim();
+      const conteudo = campoConteudo.value.trim();
+      if (!titulo || !conteudo) return;
+
+      if (idEmEdicao === null) {
+        notas.push({ id: Date.now(), titulo, conteudo });
+      } else {
+        const nota = notas.find(item => item.id === idEmEdicao);
+        if (nota) {
+          nota.titulo = titulo;
+          nota.conteudo = conteudo;
+        }
+      }
+
+      salvarNoStorage();
+      limparFormulario();
+      mostrarNotas();
+    });
+
+    function abrirNota(id) {
+      const nota = notas.find(item => item.id === id);
+      if (!nota) return;
+      idEmEdicao = id;
+      campoTitulo.value = nota.titulo;
+      campoConteudo.value = nota.conteudo;
+      document.getElementById("salvar").textContent = "Atualizar nota";
+      campoTitulo.focus();
+    }
+
+    function excluirNota(id) {
+      const confirmar = confirm("Tem certeza de que deseja excluir esta nota?");
+      if (!confirmar) return;
+      notas = notas.filter(nota => nota.id !== id);
+      salvarNoStorage();
+      if (idEmEdicao === id) limparFormulario();
+      mostrarNotas();
+    }
+
+    function limparFormulario() {
+      formulario.reset();
+      idEmEdicao = null;
+      document.getElementById("salvar").textContent = "Salvar nota";
+    }
+
+    mostrarNotas();
+  </script>
+</body>
+</html>
