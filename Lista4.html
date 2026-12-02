@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista CSS 3 - Programação para Internet</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eee;
+    padding: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #263b5e;
+}
+
+.atividade {
+    background: white;
+    width: 95%;
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+/* ATIVIDADE 0 */
+.jogos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.jogos a {
+    background: #263b5e;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* ATIVIDADE 1 - FLEXBOX */
+.pagina {
+    height: 550px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.topo-flex {
+    height: 18%;
+    background: #222;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 25px;
+}
+
+.circulo {
+    width: 25px;
+    height: 25px;
+    background: #00b9b5;
+    border-radius: 50%;
+}
+
+.principal-flex {
+    display: flex;
+    flex: 1;
+}
+
+.navegacao {
+    width: 22%;
+    background: #f58232;
+    color: white;
+    text-align: center;
+    padding-top: 20px;
+}
+
+.conteudo-flex {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecalho-flex {
+    height: 15%;
+    background: #08a6d1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.conteudo-principal {
+    flex: 1;
+    background: #604b9c;
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+    color: white;
+}
+
+.rodape-flex {
+    height: 18%;
+    background: #0798bd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* ATIVIDADE 2 - SLIDE SHOW */
+.galeria {
+    width: 100%;
+    height: 350px;
+    display: flex;
+    gap: 10px;
+}
+
+.imagem {
+    flex: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: flex 0.6s ease;
+    cursor: pointer;
+}
+
+.imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imagem:hover {
+    flex: 5;
+}
+
+/* ATIVIDADE 3 - GRID */
+.grade {
+    width: 100%;
+    max-width: 600px;
+    height: 420px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 70px 70px 70px 70px;
+    gap: 8px;
+}
+
+.item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.item1 {
+    grid-column: 1 / 4;
+    background: #ffda80;
+}
+
+.item2 {
+    grid-column: 1;
+    grid-row: 2;
+    background: #ed4264;
+}
+
+.item3 {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    background: #ffda80;
+}
+
+.item4 {
+    grid-column: 3;
+    grid-row: 2;
+    background: #ed4264;
+}
+
+.item5 {
+    grid-column: 1;
+    grid-row: 3 / 5;
+    background: #ffda80;
+}
+
+.item6 {
+    grid-column: 3;
+    grid-row: 3;
+    background: #ed4264;
+}
+
+.item7 {
+    grid-column: 2 / 4;
+    grid-row: 4;
+    background: #ffda80;
+}
+
+/* ATIVIDADE 4 - LAYOUT ADAPTATIVO */
+.adaptativo {
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+    gap: 8px;
+}
+
+.adaptativo-header {
+    height: 70px;
+    background: #eab308;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.adaptativo-corpo {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+}
+
+.adaptativo-nav {
+    width: 25%;
+    background: #159b61;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.adaptativo-main {
+    flex: 1;
+    min-height: 350px;
+    background: #4385e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.adaptativo-aside {
+    width: 20%;
+    background: #eab308;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.adaptativo-footer {
+    height: 60px;
+    background: #4385e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ATIVIDADE 8 - GRID RESPONSIVO */
+.responsivo {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 600px;
+    margin: auto;
+    display: grid;
+    gap: 8px;
+
+    grid-template-columns: 1fr 3fr 1fr;
+
+    grid-template-rows:
+        60px 50px 150px 150px 50px 50px;
+
+    grid-template-areas:
+        "header header header"
+        "left banner right"
+        "left main right"
+        "left main right"
+        "left low right"
+        "footer footer footer";
+}
+
+.bloco {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.item-header {
+    grid-area: header;
+    background: #eab308;
+}
+
+.item-banner {
+    grid-area: banner;
+    background: #dc3838;
+}
+
+.item-left {
+    grid-area: left;
+    background: #159b61;
+}
+
+.item-main {
+    grid-area: main;
+    background: #4385e8;
+}
+
+.item-right {
+    grid-area: right;
+    background: #eab308;
+}
+
+.item-low {
+    grid-area: low;
+    background: #159b61;
+}
+
+.item-footer {
+    grid-area: footer;
+    background: #4385e8;
+}
+
+/* RESPONSIVIDADE */
+@media screen and (max-width: 768px) {
+    .adaptativo-corpo {
+        flex-direction: column;
+    }
+
+    .adaptativo-nav,
+    .adaptativo-aside {
+        width: 100%;
+        min-height: 70px;
+    }
+
+    .adaptativo-main {
+        min-height: 250px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    body {
+        padding: 5px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .atividade {
+        width: 100%;
+        padding: 15px 10px;
+    }
+
+    .pagina {
+        height: 450px;
+    }
+
+    .navegacao {
+        width: 30%;
+        font-size: 11px;
+    }
+
+    .galeria {
+        height: 250px;
+    }
+
+    .grade {
+        height: 300px;
+        grid-template-rows: 50px 50px 50px 50px;
+        gap: 5px;
+    }
+
+    .item {
+        font-size: 16px;
+    }
+
+    .responsivo {
+        grid-template-columns: 1fr;
+
+        grid-template-rows:
+            50px 50px 60px 300px 60px 50px 50px;
+
+        grid-template-areas:
+            "header"
+            "banner"
+            "left"
+            "main"
+            "right"
+            "low"
+            "footer";
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Lista de Exercícios CSS</h1>
+<p style="text-align:center;">
+    Programação para Internet - Professor: Romulo Beninca
+</p>
+
+<!-- ATIVIDADE 0 -->
+<section class="atividade">
+    <h2>Atividade 0 - Jogos CSS</h2>
+
+    <div class="jogos">
+        <a href="https://flukeout.github.io/" target="_blank">CSS Dinner</a>
+        <a href="https://flexboxfroggy.com/" target="_blank">Flexbox Froggy</a>
+        <a href="https://codingfantasy.com/" target="_blank">Coding Fantasy</a>
+        <a href="https://cssgridgarden.com/" target="_blank">Grid Garden</a>
+    </div>
+</section>
+
+<!-- ATIVIDADE 1 -->
+<section class="atividade">
+    <h2>Atividade 1 - Layout com Flexbox</h2>
+
+    <div class="pagina">
+
+        <header class="topo-flex">
+            <div class="circulo"></div>
+            <div class="circulo"></div>
+            <div class="circulo"></div>
+        </header>
+
+        <div class="principal-flex">
+
+            <nav class="navegacao">
+                <h4>NAVEGAÇÃO</h4>
+            </nav>
+
+            <div class="conteudo-flex">
+
+                <div class="cabecalho-flex">
+                    <h4>CABEÇALHO</h4>
+                </div>
+
+                <main class="conteudo-principal">
+                    <h4>CONTEÚDO</h4>
+                </main>
+
+                <footer class="rodape-flex">
+                    <h4>RODAPÉ</h4>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ATIVIDADE 2 -->
+<section class="atividade">
+    <h2>Atividade 2 - Slide Show com Flex e Transition</h2>
+
+    <div class="galeria">
+
+        <div class="imagem">
+            <img src="https://picsum.photos/seed/floresta1/600/800" alt="Floresta">
+        </div>
+
+        <div class="imagem">
+            <img src="https://picsum.photos/seed/montanha2/600/800" alt="Montanhas">
+        </div>
+
+        <div class="imagem">
+            <img src="https://picsum.photos/seed/lago3/600/800" alt="Lago">
+        </div>
+
+        <div class="imagem">
+            <img src="https://picsum.photos/seed/praia4/600/800" alt="Praia">
+        </div>
+
+        <div class="imagem">
+            <img src="https://picsum.photos/seed/natureza5/600/800" alt="Natureza">
+        </div>
+
+    </div>
+
+    <p style="text-align:center; margin-top:15px;">
+        Passe o mouse sobre as imagens para ampliar.
+    </p>
+</section>
+
+<!-- ATIVIDADE 3 -->
+<section class="atividade">
+    <h2>Atividade 3 - Layout Template com Grid</h2>
+
+    <div class="grade">
+        <div class="item item1">1</div>
+        <div class="item item2">2</div>
+        <div class="item item3">3</div>
+        <div class="item item4">4</div>
+        <div class="item item5">5</div>
+        <div class="item item6">6</div>
+        <div class="item item7">7</div>
+    </div>
+</section>
+
+<!-- ATIVIDADE 4 -->
+<section class="atividade">
+    <h2>Atividade 4 - Layout Adaptativo</h2>
+
+    <div class="adaptativo">
+
+        <header class="adaptativo-header">
+            <h3>HEADER</h3>
+        </header>
+
+        <div class="adaptativo-corpo">
+
+            <nav class="adaptativo-nav">
+                <h3>LEFT ASIDE</h3>
+            </nav>
+
+            <main class="adaptativo-main">
+                <h2>MAIN CONTENT</h2>
+            </main>
+
+            <aside class="adaptativo-aside">
+                <h3>RIGHT ASIDE</h3>
+            </aside>
+
+        </div>
+
+        <footer class="adaptativo-footer">
+            <h3>FOOTER</h3>
+        </footer>
+
+    </div>
+</section>
+
+<!-- ATIVIDADE 8 -->
+<section class="atividade">
+    <h2>Atividade 8 - Layout Responsivo</h2>
+
+    <div class="responsivo">
+
+        <header class="bloco item-header">Header</header>
+
+        <section class="bloco item-banner">Banner</section>
+
+        <aside class="bloco item-left">Left Aside</aside>
+
+        <main class="bloco item-main">Main Content</main>
+
+        <aside class="bloco item-right">Right Aside</aside>
+
+        <section class="bloco item-low">Low Content</section>
+
+        <footer class="bloco item-footer">Footer</footer>
+
+    </div>
+</section>
+
+<footer style="text-align:center; padding:25px;">
+    Instituto Federal de Santa Catarina - IFSC
+    <br>
+    Programação para Internet
+    <br>
+    Professor: Romulo Beninca
+</footer>
+
+</body>
+</html>
